@@ -10,6 +10,12 @@ module.exports = ({ env }) => ({
   upload: {
     config: {
       provider: "local",
+      security: {
+        // Bloquea subir archivos que el navegador puede ejecutar (HTML/JS) en el origen del CMS.
+        // SVG se mantiene permitido porque el contenido actual usa logos SVG.
+        allowedTypes: ["image/*", "application/pdf", "video/*"],
+        deniedTypes: ["text/html", "application/javascript", "text/javascript", "application/x-sh"],
+      },
       actionOptions: {
         upload: {},
         delete: {},
@@ -24,7 +30,8 @@ module.exports = ({ env }) => ({
       defaultLimit: -1,
       maxLimit: -1,
       apolloServer: {
-        introspection: true, // ¡Esta es la línea clave!
+        // Solo fuera de producción: en producción expone el esquema completo a cualquiera.
+        introspection: env("NODE_ENV") === "development",
       },
     },
   },

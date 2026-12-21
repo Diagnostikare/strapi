@@ -9,36 +9,36 @@
     "deploy": "strapi deploy",
     "dev": "strapi develop",
     "develop": "strapi develop",
-    "start": "if [ \"$STRAPI_DEV_MODE\" = \"true\" ]; then strapi develop; else strapi start; fi",
+    "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
   "dependencies": {
-    "@strapi/plugin-color-picker": "5.11.0",
-    "@strapi/plugin-graphql": "5.11.0",
-    "@strapi/plugin-users-permissions": "5.11.0",
-    "@strapi/provider-upload-local": "5.11.0",
-    "@strapi/strapi": "5.11.0",
+    "@strapi/plugin-color-picker": "5.67.0",
+    "@strapi/plugin-graphql": "5.67.0",
+    "@strapi/plugin-users-permissions": "5.67.0",
+    "@strapi/provider-upload-local": "5.67.0",
+    "@strapi/strapi": "5.67.0",
     "pg": "8.17.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.30.3",
     "strapi-advanced-uuid": "^2.0.2",
-    "strapi-import-export": "^0.0.1",
     "strapi-plugin-media-extended": "^1.0.1",
     "strapi-plugin-rich-text-blocks-extended": "^1.2.0",
     "styled-components": "^6.0.0"
   },
   "devDependencies": {},
   "engines": {
-    "node": ">=20.0.0 <=22.x.x",
+    "node": ">=22.0.0 <=24.x.x",
     "npm": ">=6.0.0"
-  },
-  "resolutions": {
-    "@strapi/design-system": "2.0.0-rc.18"
   },
   "strapi": {
     "uuid": "ae97edc3-b9a5-4000-bd34-43b102ca9a04"
+  },
+  "resolutions": {
+    "handlebars": "^4.7.10",
+    "proxy-addr": "^2.0.8"
   }
 }
